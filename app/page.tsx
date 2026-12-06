@@ -37,22 +37,83 @@ const [newRevenue, setNewRevenue] = useState(5);
 ]);
 
   return (
-    <main style={{ padding: "20px" }}>
-      <h1>Idea Vault</h1>
-      
-      <input
-        type="text"
-        placeholder="Enter a new idea"
-        value={newIdea}
-        onChange={(e) => setNewIdea(e.target.value)}
-      />
+    <main
+  style={{
+    padding: "40px",
+    maxWidth: "900px",
+    margin: "0 auto",
+    fontFamily: "Arial, sans-serif",
+  }}
+>
+<h1
+  style={{
+    fontSize: "40px",
+    marginBottom: "10px",
+  }}
+>
+  Idea Vault
+</h1>
+
+<p
+  style={{
+    color: "gray",
+    marginBottom: "30px",
+  }}
+>
+  Evaluate and prioritize startup ideas.
+</p>
+
+<div
+  style={{
+    border: "1px solid #ddd",
+    borderRadius: "12px",
+    padding: "20px",
+    marginBottom: "30px",
+    backgroundColor: "#f9f9f9",
+    color: "#111827",
+  }}
+>
+
+  <h2>New Idea</h2>
+
+<p>Idea Name</p>
+
+  <input
+  type="text"
+  placeholder="Enter a new idea"
+  value={newIdea}
+  onChange={(e) => setNewIdea(e.target.value)}
+  style={{
+  width: "100%",
+  padding: "12px",
+  marginBottom: "16px",
+  borderRadius: "8px",
+  border: "1px solid #ccc",
+  fontSize: "16px",
+  color: "#111827",
+  backgroundColor: "white",
+}}
+/>
+
+<p>Description</p>
 
       <input
   type="text"
   placeholder="Enter a description"
   value={newDescription}
   onChange={(e) => setNewDescription(e.target.value)}
+  style={{
+  width: "100%",
+  padding: "12px",
+  marginBottom: "16px",
+  borderRadius: "8px",
+  border: "1px solid #ccc",
+  fontSize: "16px",
+  color: "#111827",
+  backgroundColor: "white",
+}}
 />
+
 <p>Demand (1-10)</p>
 <input
   type="number"
@@ -80,8 +141,19 @@ const [newRevenue, setNewRevenue] = useState(5);
   value={newRevenue}
   onChange={(e) => setNewRevenue(Number(e.target.value))}
 />
+</div>  
 
       <button
+      style={{
+  backgroundColor: "#2563eb",
+  color: "white",
+  border: "none",
+  padding: "14px 24px",
+  borderRadius: "8px",
+  cursor: "pointer",
+  fontSize: "16px",
+}}
+
         onClick={() => {
           if (!newIdea.trim()) return;
 
@@ -98,7 +170,7 @@ const [newRevenue, setNewRevenue] = useState(5);
           setNewIdea("");
           setNewDescription("");
           setNewDemand(5);
-          
+
 setNewDifficulty(5);
 setNewRevenue(5);
         }}
@@ -142,19 +214,46 @@ if (score >= 8) {
             <p>Revenue: {idea.revenue}/10</p>
 
             <p>
-              <strong>Overall Score: {score.toFixed(1)}/10</strong>
+              <div
+  style={{
+    fontSize: "24px",
+    fontWeight: "bold",
+    marginTop: "10px",
+    marginBottom: "10px",
+  }}
+>
+  ⭐ {score.toFixed(1)}/10
+</div>
             </p>
-            <p style={{ color: verdictColor }}>
-  <strong>Verdict: {verdict}</strong>
-</p>
+            <span
+  style={{
+    backgroundColor: verdictColor,
+    color: "white",
+    padding: "4px 10px",
+    borderRadius: "999px",
+    fontWeight: "bold",
+  }}
+>
+  {verdict}
+</span>
 
 <button
+style={{
+  backgroundColor: "#dc2626",
+  color: "white",
+  border: "none",
+  padding: "8px 12px",
+  borderRadius: "8px",
+  cursor: "pointer",
+  marginTop: "10px",
+}}
   onClick={() => {
     setIdeas(ideas.filter((i) => i.name !== idea.name));
   }}
 >
   Delete
 </button>
+
 
           </div>
         );
